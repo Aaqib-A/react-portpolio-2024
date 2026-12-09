@@ -68,13 +68,15 @@ export interface Certification {
   url: string
 }
 
-/** Client work from the resume. It has no public repo or page to link to. */
+/** Client work from the resume. There is no repo; some have a public product page. */
 export interface Project {
   name: string
   period: string
   tagline: string
   points: string[]
   tech: string[]
+  /** The product's public page, when it has one. Cards with a url become links. */
+  url?: string
 }
 
 /** Something I built on my own, published on GitHub. */
@@ -269,8 +271,9 @@ export const projects: Project[] = [
   {
     name: 'Analytiks-AI',
     period: 'Oct 2025 — Present',
+    url: 'https://leapvision.ai/',
     tagline:
-      'Multi-tenant retail analytics SaaS that turns in-store camera and WiFi data into real-time footfall insights for ~80 brands',
+      'Multi-tenant retail analytics SaaS that turns in-store camera and WiFi data into real-time footfall insights',
     points: [
       'Built real-time people counting and live occupancy for retail stores, ingesting Meraki, Verkada and Unicross camera data streamed over MQTT and Kafka.',
       'Implemented queue management with automated email alerts.',
@@ -284,6 +287,17 @@ export const projects: Project[] = [
       'Kubernetes (AWS EKS)', 'Prometheus', 'Grafana', 'Cloudflare', 'CloudFront', 'Computer Vision',
     ],
   },
+  {
+  name: 'Counter-Drone System - Defense Client',
+  period: 'Feb 2023 — Sep 2023',
+  tagline: 'Operator software for a real-time drone detection and tracking system',
+  points: [
+    'Built the operator HMI used to detect and track unauthorized drones in real time.',
+    'Integrated multiple sensor subsystems into a single operator interface over serial and network links.',
+    'Built a track simulator for system testing and operator training.',
+  ],
+  tech: ['Node.js', 'Express.js', 'Socket.io', 'Redis'],
+},
   {
     name: 'Poonji',
     period: 'Nov 2023 — Jun 2024',
@@ -305,17 +319,6 @@ export const projects: Project[] = [
     tech: ['Python', 'Django', 'Django REST Framework', 'REST APIs', 'Django ORM', 'PostgreSQL', 'AWS', 'Nginx', 'Docker'],
   },
   {
-    name: 'Counter-Drone System - Defense Client',
-    period: 'Feb 2023 — Sep 2023',
-    tagline: 'Operator software for a real-time drone detection and tracking system',
-    points: [
-      'Built the operator HMI used to detect and track unauthorized drones in real time.',
-      'Integrated multiple sensor subsystems into a single operator interface over serial and network links.',
-      'Built a track simulator for system testing and operator training.',
-    ],
-    tech: ['Node.js', 'Express.js', 'Socket.io', 'Redis'],
-  },
-  {
     name: 'QuantumArc',
     period: 'Nov 2022 — Jul 2023',
     tagline: 'Event-driven trading platform for high-net-worth individuals (HNIs)',
@@ -331,20 +334,9 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: "Alchemy's Vendor Management System",
-    period: 'Sep 2022 — Dec 2023',
-    tagline:
-      'Upgrade to an HR management system that matches applicants to the jobs they fit best and tracks where each one is placed and who placed them',
-    points: [
-      "Built a role-based access framework that filters data according to each user's role.",
-      'Generated Excel exports for a range of business reports.',
-      'Powered the dashboards with complex, efficient Django ORM queries.',
-    ],
-    tech: ['Python', 'Django',  'Django REST Framework', 'REST APIs', 'Django ORM', 'Nginx', 'Docker', 'Excel'],
-  },
-  {
     name: 'Bot360',
     period: 'Apr 2022 — Nov 2022',
+    url: 'https://bot360.ai/',
     tagline:
       'AI-powered recruitment platform automating resume screening, candidate assessment, live interviews, coding tests and hiring analytics',
     points: [
@@ -359,6 +351,19 @@ export const projects: Project[] = [
       'Nginx', 'Docker', 'Optical Character Recognition (OCR)'
     ],
   },
+  {
+    name: "Alchemy's Vendor Management System",
+    period: 'Sep 2022 — Dec 2023',
+    tagline:
+      'Upgrade to an HR management system that matches applicants to the jobs they fit best and tracks where each one is placed and who placed them',
+    points: [
+      "Built a role-based access framework that filters data according to each user's role.",
+      'Generated Excel exports for a range of business reports.',
+      'Powered the dashboards with complex, efficient Django ORM queries.',
+    ],
+    tech: ['Python', 'Django',  'Django REST Framework', 'REST APIs', 'Django ORM', 'Nginx', 'Docker', 'Excel'],
+  },
+  
 ]
 
 export const personalProjects: PersonalProject[] = [

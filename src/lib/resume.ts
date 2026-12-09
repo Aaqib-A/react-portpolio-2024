@@ -83,6 +83,7 @@ export function buildResume() {
             ...dates(p.period),
             highlights: p.points,
             keywords: p.tech,
+            url: p.url,
           }))
         : []),
       ...personalProjects.map((p) => ({

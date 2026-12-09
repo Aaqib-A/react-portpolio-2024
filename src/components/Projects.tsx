@@ -7,6 +7,16 @@ import { ArrowIcon } from './icons'
 import { MetaRow, RingList, Section, TechList } from './Section'
 
 const CARD = 'flex flex-col rounded-xl border border-line bg-surface p-5 sm:p-6'
+const LINKED_CARD = `group ${CARD} transition duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-xl hover:shadow-brand/10`
+
+/** A card that opens `href` in a new tab. */
+function CardLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={LINKED_CARD}>
+      {children}
+    </a>
+  )
+}
 
 function Stars({ repo }: { repo?: RepoSummary }) {
   if (!repo?.stars) return null
@@ -50,16 +60,22 @@ function CardBody({ name, tagline, period, points, tech, linked = false, footer 
   )
 }
 
-/** Client work from the resume. There is no public page, so the cards are not links. */
+/** Client work from the resume. Projects with a public product page link to it; the rest are plain cards. */
 export function Projects() {
   return (
     <Section id="projects" title={sectionTitles.projects}>
       <div className="grid gap-5 md:grid-cols-2">
-        {projects.map((proj) => (
-          <article key={proj.name} className={CARD}>
-            <CardBody {...proj} />
-          </article>
-        ))}
+        {projects.map((proj) =>
+          proj.url ? (
+            <CardLink key={proj.name} href={proj.url}>
+              <CardBody {...proj} linked />
+            </CardLink>
+          ) : (
+            <article key={proj.name} className={CARD}>
+              <CardBody {...proj} />
+            </article>
+          ),
+        )}
       </div>
     </Section>
   )
@@ -76,15 +92,9 @@ export function PersonalProjects() {
     <Section id="personal-projects" title={sectionTitles['personal-projects']}>
       <div className="grid gap-5 md:grid-cols-2">
         {personalProjects.map((proj) => (
-          <a
-            key={proj.repo}
-            href={proj.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`group ${CARD} transition duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-xl hover:shadow-brand/10`}
-          >
+          <CardLink key={proj.repo} href={proj.url}>
             <CardBody {...proj} linked footer={<Stars repo={live.get(proj.repo.toLowerCase())} />} />
-          </a>
+          </CardLink>
         ))}
       </div>
       <GithubStrip state={github} />

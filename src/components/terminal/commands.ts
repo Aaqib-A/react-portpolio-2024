@@ -149,7 +149,10 @@ function printExperience(): OutputLine[] {
 }
 
 function printProjects(): OutputLine[] {
-  return projects.flatMap((p) => [[strong(p.name), ` · ${p.tagline}`], muted(`  ${p.period}`)])
+  return projects.flatMap((p): OutputLine[] => [
+    [p.url ? { text: p.name, href: p.url, tone: 'strong' } : strong(p.name), ` · ${p.tagline}`],
+    muted(`  ${p.period}`),
+  ])
 }
 
 function printPersonalProjects(): OutputLine[] {
