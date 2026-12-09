@@ -15,7 +15,8 @@ export type SectionId =
 
 /** Sections that are built but kept off the site for now: the page, nav, terminal and llms.txt all skip them.
     Remove an id here to bring its section back. */
-export const hiddenSections: readonly SectionId[] = ['projects']
+// export const hiddenSections: readonly SectionId[] = ['projects']
+export const hiddenSections: readonly SectionId[] = []
 export const isShown = (id: SectionId) => !hiddenSections.includes(id)
 
 export interface Link {
@@ -172,7 +173,9 @@ export const skills: Record<string, string[]> = {
     'Prometheus', 'Grafana', 'Linux', 'Git', 'Netlify', 'Cloudflare', 'CloudFront', 'Gunicorn',
   ],
   'Testing & Practices': ['pytest', 'TDD', 'Unit Testing', 'Selenium', 'Agile/Scrum'],
-  'Auth & Security': ['OAuth2', 'JWT', 'Auth0', 'Clerk'],
+  'Security & Compliance': [
+    'OAuth2', 'JWT', 'Auth0', 'Clerk', 'SOC 2 Type 2', 'Penetration Test Remediation', 'Vulnerability Management',
+  ],
   Tools: ['VS Code', 'Postman', 'Figma', 'Jira'],
 }
 
@@ -188,10 +191,11 @@ export const experience: Experience[] = [
     location: 'Remote',
     period: 'Oct 2024 — Present',
     points: [
+      "Led the client's SOC 2 Type 2 audit (Security, Availability and Confidentiality), from gathering control evidence in Sprinto to checking the auditor's draft report against the live AWS environment.",
+      "Resolved all 20 findings from an external penetration test (4 Critical, 8 High) and remediated findings from an enterprise customer's supplier security assessment, shipping fixes across the GraphQL API, Kubernetes ingress and customer dashboard.",
       'Cut cron job runtime by 85% through performance tuning and automation scripting.',
       'Engineered AI prototypes, including LLM chatbots and natural-language-to-SQL tools that turn plain-English questions into database queries, for rapid client-facing validation.',
       'Built lightweight internal tools that speed up AI proof-of-concept delivery.',
-      'Remediated security vulnerabilities in large distributed systems, working from penetration-test reports.',
       "Serve as the team's DevOps engineer on Kubernetes (AWS EKS) and AWS, diagnosing and resolving production incidents.",
       'Maintain and improve software for IoT devices deployed on every continent except Antarctica.',
     ],
@@ -266,29 +270,43 @@ export const projects: Project[] = [
     name: 'Analytiks-AI',
     period: 'Oct 2025 — Present',
     tagline:
-      'Multi-tenant retail analytics SaaS turning in-store camera and WiFi data into footfall insights for ~80 brands, on Haskell, Go and EKS',
+      'Multi-tenant retail analytics SaaS that turns in-store camera and WiFi data into real-time footfall insights for ~80 brands',
     points: [
-      'Created real-time people counting and live occupancy for retail stores.',
-      'Created camera calibration tooling, Prometheus and Grafana monitoring, and Slack and email alerts for device health.',
+      'Built real-time people counting and live occupancy for retail stores, ingesting Meraki, Verkada and Unicross camera data streamed over MQTT and Kafka.',
+      'Implemented queue management with automated email alerts.',
+      'Designed the infrastructure for a multi-tenant management console covering brands, locations, cameras, access points, zones, business hours and users, with audit logs.',
+      'Integrated Hasura GraphQL and Go REST APIs, plus a bulk Export API for client integrations, documented in Swagger.',
+      'Built camera calibration tooling, Prometheus and Grafana monitoring, and Slack and email alerts for device health.',
+      'Learned Haskell and its web framework from scratch for the project.',
     ],
     tech: [
-      'Haskell', 'React', 'TypeScript', 'Hasura', 'GraphQL', 'PostgreSQL', 'Cassandra', 'Kafka', 'MQTT',
-      'Kubernetes (AWS EKS)', 'Cloudflare', 'CloudFront', 'Computer Vision',
+      'Haskell', 'Go', 'React', 'TypeScript', 'Hasura', 'GraphQL', 'PostgreSQL', 'Cassandra', 'Kafka', 'MQTT',
+      'Kubernetes (AWS EKS)', 'Prometheus', 'Grafana', 'Cloudflare', 'CloudFront', 'Computer Vision',
     ],
+  },
+  {
+    name: 'Poonji',
+    period: 'Nov 2023 — Jun 2024',
+    tagline: 'Loan management system for Warpfy, a fintech that lends small business owners the capital to grow',
+    points: [
+      'Integrated third-party fintech and data services, including Precisa (bank statement analysis), Digitap (KYC and credit data) and Dataddo (data integration).',
+      'Generated downloadable PDF versions of in-app reports with ReportLab.',
+    ],
+    tech: ['Python', 'Django', 'Django REST Framework', 'Django ORM', 'PostgreSQL', 'ReportLab', 'REST APIs'],
   },
   {
     name: 'Happy Miles',
     period: 'Jun 2023 — Jan 2024',
-    tagline: 'Travel management system where the company offers education tours to schools and colleges',
+    tagline: 'Travel management platform for a company that runs educational tours for schools and colleges',
     points: [
-      'The system is responsible to handle whole cycle, from creating itineraries and displaying its progress to students to managing various tours.',
-      'Lead a team of back-end developers providing them with tasks and guiding them throughout the process.',
+      'Built a platform that handles the full tour lifecycle, from creating itineraries and managing tours to showing students how each tour is progressing.',
+      'Led a team of backend developers, planning and assigning their tasks and guiding them through delivery.',
     ],
-    tech: ['Python', 'Django', 'Django REST Framework', 'Django ORM', 'PostgreSQL', 'AWS', 'Nginx', 'Docker'],
+    tech: ['Python', 'Django', 'Django REST Framework', 'REST APIs', 'Django ORM', 'PostgreSQL', 'AWS', 'Nginx', 'Docker'],
   },
   {
     name: 'Counter-Drone System - Defense Client',
-    period: 'Jan 2023 — Sep 2023',
+    period: 'Feb 2023 — Sep 2023',
     tagline: 'Operator software for a real-time drone detection and tracking system',
     points: [
       'Built the operator HMI used to detect and track unauthorized drones in real time.',
@@ -296,6 +314,50 @@ export const projects: Project[] = [
       'Built a track simulator for system testing and operator training.',
     ],
     tech: ['Node.js', 'Express.js', 'Socket.io', 'Redis'],
+  },
+  {
+    name: 'QuantumArc',
+    period: 'Nov 2022 — Jul 2023',
+    tagline: 'Event-driven trading platform for high-net-worth individuals (HNIs)',
+    points: [
+      'Architected event-driven microservices for real-time trading workflows, position protections, stock screening and portfolio management.',
+      'Automated stop-loss, target and trailing protections, reducing the need for manual position monitoring.',
+      'Built stock screening and backtesting workflows for analysis across the NIFTY 500 and major technology stocks.',
+      'Developed F&O (futures and options) workflows with option chains, automated strike selection, and staggered entries and exits.',
+    ],
+    tech: [
+      'Python', 'Django', 'Django REST Framework', 'REST APIs', 'Microservices', 'API Gateway', 'Kafka', 'Redis', 'Elasticsearch',
+      'WebSockets', 'Nginx', 'Docker',
+    ],
+  },
+  {
+    name: "Alchemy's Vendor Management System",
+    period: 'Sep 2022 — Dec 2023',
+    tagline:
+      'Upgrade to an HR management system that matches applicants to the jobs they fit best and tracks where each one is placed and who placed them',
+    points: [
+      "Built a role-based access framework that filters data according to each user's role.",
+      'Generated Excel exports for a range of business reports.',
+      'Powered the dashboards with complex, efficient Django ORM queries.',
+    ],
+    tech: ['Python', 'Django',  'Django REST Framework', 'REST APIs', 'Django ORM', 'Nginx', 'Docker', 'Excel'],
+  },
+  {
+    name: 'Bot360',
+    period: 'Apr 2022 — Nov 2022',
+    tagline:
+      'AI-powered recruitment platform automating resume screening, candidate assessment, live interviews, coding tests and hiring analytics',
+    points: [
+      'Automated candidate shortlisting by matching skills from job descriptions against parsed resumes.',
+      "Implemented real-time sentiment analysis of candidates' facial expressions during interviews.",
+      'Built a virtual interview room with WebRTC video calls, screen sharing and recording, plus a live code editor, whiteboard and chat for technical assessments.',
+      'Generated AI reports rating candidates on skills, code quality, interview sentiment and other parameters.',
+      'Added interview scheduling that sends candidates their virtual lab links automatically, and collected post-interview feedback from interviewers and candidates.',
+    ],
+    tech: [
+      'Python', 'Django', 'Express.js', 'WebRTC', 'Socket.io', 'Elasticsearch', 'AWS S3', 'Microservices',
+      'Nginx', 'Docker', 'Optical Character Recognition (OCR)'
+    ],
   },
 ]
 
