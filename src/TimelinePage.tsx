@@ -1,4 +1,5 @@
 import { Fragment, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { CardLink } from './components/CardLink'
 import { CircuitArt } from './components/CircuitArt'
 import { Footer } from './components/Footer'
 import { ArrowIcon } from './components/icons'
@@ -155,16 +156,14 @@ function StopCard({ entry }: { entry: TimelineEntry }) {
   )
   const card = 'block rounded-lg border border-line bg-surface px-3 py-2'
   return entry.url ? (
-    <a
+    <CardLink
       href={entry.url}
-      target="_blank"
-      rel="noopener noreferrer"
       title={entry.title}
       className={`group relative pr-8 ${card} transition-colors hover:border-accent/50`}
     >
       {body}
       <ArrowIcon className="absolute top-2.5 right-2.5 size-3.5 text-muted transition-colors group-hover:text-accent" />
-    </a>
+    </CardLink>
   ) : (
     <div className={card}>{body}</div>
   )
@@ -181,17 +180,15 @@ function ClusterCard({ entries }: { entries: TimelineEntry[] }) {
       <ul className="mt-1.5 space-y-0.5">
         {entries.map((e) => (
           <li key={keyOf(e)}>
-            <a
-              href={e.url}
-              target="_blank"
-              rel="noopener noreferrer"
+            <CardLink
+              href={e.url!}
               title={`${e.title} · ${e.subtitle} · ${e.metaLeft}`}
               className="group flex items-baseline gap-2 text-xs leading-5"
             >
               <span className="w-7 shrink-0 text-ink italic">{monthName(e.month)}</span>
               <span className="min-w-0 truncate text-soft transition-colors group-hover:text-accent">{e.title}</span>
               <span className="ml-auto hidden shrink-0 text-muted sm:inline">{e.subtitle}</span>
-            </a>
+            </CardLink>
           </li>
         ))}
       </ul>

@@ -1,4 +1,5 @@
 import { certifications, sectionTitles } from '../data/portfolio'
+import { CardLink } from './CardLink'
 import { ArrowIcon } from './icons'
 import { MetaRow, Section } from './Section'
 
@@ -7,11 +8,9 @@ export function Certifications() {
     <Section id="certifications" title={sectionTitles.certifications}>
       <div className="grid gap-4 md:grid-cols-2">
         {certifications.map((cert) => (
-          <a
+          <CardLink
             key={cert.url}
             href={cert.url}
-            target="_blank"
-            rel="noopener noreferrer"
             className="group flex flex-col rounded-xl border border-line bg-surface p-5 transition duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-xl hover:shadow-brand/10"
           >
             <div className="flex items-start justify-between gap-3">
@@ -20,11 +19,16 @@ export function Certifications() {
             </div>
             <MetaRow left={cert.issuer} right={cert.date} />
             {cert.credentialId && (
-              <p className="mt-auto pt-3 text-xs break-all text-muted">
-                Credential ID <span className="font-mono">{cert.credentialId}</span>
-              </p>
+              <div className="mt-auto pt-4">
+                <p className="flex flex-col items-start gap-1.5 border-t border-line pt-3 text-left">
+                  <span className="text-[11px] font-medium uppercase tracking-wider text-muted">Credential ID</span>
+                  <code className="rounded-md border border-accent/15 bg-brand-soft px-2 py-0.5 font-mono text-xs break-all text-accent">
+                    {cert.credentialId}
+                  </code>
+                </p>
+              </div>
             )}
-          </a>
+          </CardLink>
         ))}
       </div>
     </Section>

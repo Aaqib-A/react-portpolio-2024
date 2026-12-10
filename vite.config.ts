@@ -46,7 +46,9 @@ function llmsTxt(): string {
     ...(isShown('projects')
       ? [
           '## Projects',
-          ...projects.map((p) => `- ${p.name} (${p.period}): ${p.tagline}. ${p.points.join(' ')}`),
+          ...projects.map(
+            (p) => `- ${p.url ? `[${p.name}](${p.url})` : p.name} (${p.period}): ${p.tagline}. ${p.points.join(' ')}`,
+          ),
           '',
         ]
       : []),

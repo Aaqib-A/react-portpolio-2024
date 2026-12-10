@@ -2,11 +2,13 @@ import type { ReactNode } from 'react'
 import { personalProjects, projects, sectionTitles } from '../data/portfolio'
 import { useGithub } from '../hooks/useGithub'
 import type { RepoSummary } from '../lib/github'
+import { CardLink } from './CardLink'
 import { GithubStrip } from './GithubStrip'
 import { ArrowIcon } from './icons'
 import { MetaRow, RingList, Section, TechList } from './Section'
 
 const CARD = 'flex flex-col rounded-xl border border-line bg-surface p-5 sm:p-6'
+const LINKED_CARD = `group ${CARD} transition duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-xl hover:shadow-brand/10`
 
 function Stars({ repo }: { repo?: RepoSummary }) {
   if (!repo?.stars) return null
@@ -50,16 +52,47 @@ function CardBody({ name, tagline, period, points, tech, linked = false, footer 
   )
 }
 
-/** Client work from the resume. There is no public page, so the cards are not links. */
+/**
+ * Full-width body for a client project. Entries range from two bullets to six, so each gets its own
+ * row: the period sits on the title row, as the resume sets dates, and the bullets use body-size text.
+ */
+function WorkCardBody({ name, tagline, period, points, tech, linked = false }: CardBodyProps) {
+  return (
+    <>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h3 className="text-left text-lg font-medium leading-snug text-ink transition-colors group-hover:text-accent">
+          {name}
+          {linked && (
+            <ArrowIcon className="ml-1.5 inline size-4 align-[-0.125em] text-muted transition-colors group-hover:text-accent" />
+          )}
+        </h3>
+        {period && <p className="text-sm italic text-ink">{period}</p>}
+      </div>
+      <p className="mt-1 mb-4 text-sm italic leading-relaxed text-muted">{tagline}</p>
+      <RingList items={points} />
+      <div className="mt-5">
+        <TechList items={tech} />
+      </div>
+    </>
+  )
+}
+
+/** Client work from the resume, one per row. Projects with a public product page link to it; the rest are plain cards. */
 export function Projects() {
   return (
     <Section id="projects" title={sectionTitles.projects}>
-      <div className="grid gap-5 md:grid-cols-2">
-        {projects.map((proj) => (
-          <article key={proj.name} className={CARD}>
-            <CardBody {...proj} />
-          </article>
-        ))}
+      <div className="grid gap-5">
+        {projects.map((proj) =>
+          proj.url ? (
+            <CardLink key={proj.name} href={proj.url} className={LINKED_CARD}>
+              <WorkCardBody {...proj} linked />
+            </CardLink>
+          ) : (
+            <article key={proj.name} className={CARD}>
+              <WorkCardBody {...proj} />
+            </article>
+          ),
+        )}
       </div>
     </Section>
   )
@@ -76,15 +109,9 @@ export function PersonalProjects() {
     <Section id="personal-projects" title={sectionTitles['personal-projects']}>
       <div className="grid gap-5 md:grid-cols-2">
         {personalProjects.map((proj) => (
-          <a
-            key={proj.repo}
-            href={proj.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`group ${CARD} transition duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-xl hover:shadow-brand/10`}
-          >
+          <CardLink key={proj.repo} href={proj.url} className={LINKED_CARD}>
             <CardBody {...proj} linked footer={<Stars repo={live.get(proj.repo.toLowerCase())} />} />
-          </a>
+          </CardLink>
         ))}
       </div>
       <GithubStrip state={github} />
