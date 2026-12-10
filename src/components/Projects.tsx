@@ -2,21 +2,13 @@ import type { ReactNode } from 'react'
 import { personalProjects, projects, sectionTitles } from '../data/portfolio'
 import { useGithub } from '../hooks/useGithub'
 import type { RepoSummary } from '../lib/github'
+import { CardLink } from './CardLink'
 import { GithubStrip } from './GithubStrip'
 import { ArrowIcon } from './icons'
 import { MetaRow, RingList, Section, TechList } from './Section'
 
 const CARD = 'flex flex-col rounded-xl border border-line bg-surface p-5 sm:p-6'
 const LINKED_CARD = `group ${CARD} transition duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-xl hover:shadow-brand/10`
-
-/** A card that opens `href` in a new tab. */
-function CardLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={LINKED_CARD}>
-      {children}
-    </a>
-  )
-}
 
 function Stars({ repo }: { repo?: RepoSummary }) {
   if (!repo?.stars) return null
@@ -92,7 +84,7 @@ export function Projects() {
       <div className="grid gap-5">
         {projects.map((proj) =>
           proj.url ? (
-            <CardLink key={proj.name} href={proj.url}>
+            <CardLink key={proj.name} href={proj.url} className={LINKED_CARD}>
               <WorkCardBody {...proj} linked />
             </CardLink>
           ) : (
@@ -117,7 +109,7 @@ export function PersonalProjects() {
     <Section id="personal-projects" title={sectionTitles['personal-projects']}>
       <div className="grid gap-5 md:grid-cols-2">
         {personalProjects.map((proj) => (
-          <CardLink key={proj.repo} href={proj.url}>
+          <CardLink key={proj.repo} href={proj.url} className={LINKED_CARD}>
             <CardBody {...proj} linked footer={<Stars repo={live.get(proj.repo.toLowerCase())} />} />
           </CardLink>
         ))}
