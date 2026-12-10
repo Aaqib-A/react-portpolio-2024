@@ -104,8 +104,8 @@ export const personal = {
   resumeUrl: 'https://drive.google.com/file/d/1WK_HHL-oEFYW5sEQEzTmL_cHcaRg0VEU/view?usp=sharing',
   status: 'Open to Software Engineering roles & freelance work',
   /** Part of the bio that the hero sets in bold. */
-  bioHighlight: '6+ years',
-  bio: 'Senior Software Engineer with 6+ years of experience designing and scaling production backend systems in Python and Django. I build high-performance REST and GraphQL APIs and distributed services, run them on AWS and Kubernetes, and increasingly integrate LLM capabilities (RAG, natural-language-to-SQL, chatbots) into real-world products. I focus on clean architecture, reliability, and shipping software that holds up under real traffic.',
+  // bioHighlight: '6+ years',
+  bio: "I'm a software engineer drawn to research problems. As a research intern at the Indian Institute of Geomagnetism, I worked with scientists to implement methods from published papers as analysis software for their datasets, and I've published on generating source code from natural language (NLI-GSC, IJACSA 2022). Across 6+ years in industry, I've learned to write code that holds up: tested, reproducible, and still usable long after the paper is published.",
   currentWork: {
     text: 'Currently a Software Engineer at',
     company: 'The Ninja Studio',
@@ -495,7 +495,7 @@ export const education: Education[] = [
 
 export const certifications: Certification[] = [
   {
-    name: 'Kubernetes Certified Application Developer (CKAD)',
+    name: 'CKAD Exam Preparation Course (Kubernetes Certified Application Developer)',
     issuer: 'Udemy',
     date: 'Aug 2026',
     credentialId: 'UC-af9b43f7-cc27-42e8-8c21-861be12ef832',
