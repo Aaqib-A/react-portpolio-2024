@@ -102,10 +102,10 @@ export const personal = {
   email: 'aaqib.ansari022@gmail.com',
   githubUser: 'Aaqib-A',
   resumeUrl: 'https://drive.google.com/file/d/1WK_HHL-oEFYW5sEQEzTmL_cHcaRg0VEU/view?usp=sharing',
-  status: 'Open to Software Engineering roles & freelance work',
+  status: 'Open to research opportunities, collaborations & freelance work',
   /** Part of the bio that the hero sets in bold. */
-  // bioHighlight: '6+ years',
-  bio: "I'm a software engineer drawn to research problems. As a research intern at the Indian Institute of Geomagnetism, I worked with scientists to implement methods from published papers as analysis software for their datasets, and I've published on generating source code from natural language (NLI-GSC, IJACSA 2022). Across 6+ years in industry, I've learned to write code that holds up: tested, reproducible, and still usable long after the paper is published.",
+  bioHighlight: 'reliable AI and data systems',
+  bio: "Software Engineer with 6+ years across industry and research. I'm interested in reliable AI and data systems: models that turn natural language into working code, and software that scientists can trust with their data. I've explored these ideas through my paper NLI-GSC (IJACSA, 2022), natural-language-to-SQL tools in industry, and analysis software built with scientists at the Indian Institute of Geomagnetism. I care about research that others can rerun and extend.",
   currentWork: {
     text: 'Currently a Software Engineer at',
     company: 'The Ninja Studio',
@@ -575,5 +575,5 @@ export const certifications: Certification[] = [
 
 export const contact = {
   message:
-    "I'm open to Software Engineering roles, freelance projects and interesting collaborations. Drop a message below or email me directly.",
+    "I'm open to research opportunities, collaborations and freelance work, especially in reliable AI and data systems. Send a message below or email me directly.",
 }
