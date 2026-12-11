@@ -195,15 +195,15 @@ export const experience: Experience[] = [
     points: [
       "Led the client's SOC 2 Type 2 audit (Security, Availability and Confidentiality), from gathering control evidence in Sprinto to checking the auditor's draft report against the live AWS environment.",
       "Resolved all 20 findings from an external penetration test (4 Critical, 8 High) and remediated findings from an enterprise customer's supplier security assessment, shipping fixes across the GraphQL API, Kubernetes ingress and customer dashboard.",
-      'Cut cron job runtime by 85% through performance tuning and automation scripting.',
-      'Engineered AI prototypes, including LLM chatbots and natural-language-to-SQL tools that turn plain-English questions into database queries, for rapid client-facing validation.',
-      'Built lightweight internal tools that speed up AI proof-of-concept delivery.',
       "Serve as the team's DevOps engineer on Kubernetes (AWS EKS) and AWS, diagnosing and resolving production incidents.",
+      'Engineered AI prototypes, including retrieval-augmented generation (RAG) chatbots and natural-language-to-SQL tools that turn plain-English questions into database queries, for rapid client-facing validation.',
+      'Cut cron job runtime by 85% through performance tuning and automation scripting.',
+      'Built lightweight internal tools that speed up AI proof-of-concept delivery.',
       'Maintain and improve software for IoT devices deployed on every continent except Antarctica.',
     ],
     tech: [
       'Python', 'Haskell', 'TypeScript', 'React', 'PostgreSQL', 'Redis', 'SQL', 'Kubernetes', 'Nix',
-      'Nix Flakes', 'AWS', 'Auth0', 'Clerk', 'LLMs', 'NL-to-SQL', 'Cron Jobs', 'Linux',
+      'Nix Flakes', 'AWS', 'Auth0', 'Clerk', 'LLMs', 'RAG', 'NL-to-SQL', 'Cron Jobs', 'Linux',
     ],
   },
   {
@@ -243,16 +243,17 @@ export const experience: Experience[] = [
     tag: 'Research',
     company: 'Indian Institute of Geomagnetism',
     about:
-      'The Indian Institute of Geomagnetism is an autonomous research institute by Department of Science & Technology, Govt. of India.',
+        'An autonomous research institute of the Department of Science & Technology, Government of India, studying geomagnetism and upper-atmosphere physics, including the ionosphere.',
     location: 'Navi Mumbai, Maharashtra, India',
     period: 'Feb 2021 — Mar 2022',
-    points: [
-      'Gathered requirements directly from research scientists and translated them into software features.',
-      'Built a Python desktop application with Tkinter that implements analysis methods from published research papers.',
-      'Processed and visualized scientific datasets using NumPy, Pandas, and Matplotlib.',
-      'Reviewing and comprehending research papers.',
+points: [
+    'Wrote a Python decoder for the binary data files of the institute\'s CADI ionosonde (Canadian Advanced Digital Ionosonde), porting the instrument\'s C reader so raw soundings could be analysed as tables.',
+    'Built a Tkinter desktop application that lets scientists load soundings by date, station and time window and view them as ionograms, height–time and frequency–time plots, waterfall plots and iso-electron density contours.',
+    'Implemented a histogram-based noise-filtering method from a published paper and added DBSCAN clustering to remove outlier echoes.',
+    'Added semi-automatic scaling: the software estimates the E- and F2-layer critical frequencies (fxE, fxF2) and the scientist can correct them by clicking on the plot before saving.',
+    'Worked with institute scientists in regular reviews, turning their feedback into features, and drafted an abstract describing the method.',
     ],
-    tech: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Tkinter', 'C'],
+    tech: ['Python', 'Pandas', 'Matplotlib', 'Tkinter', 'NumPy', 'scikit-learn', 'C'],
   },
   {
     role: 'Associate Analyst',
