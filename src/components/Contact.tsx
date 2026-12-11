@@ -158,7 +158,7 @@ export function Contact() {
                 value={form.email}
                 onChange={update('email')}
                 className={fieldClass}
-                placeholder="jane@company.com"
+                placeholder="jane@example.com"
               />
             </div>
           </div>
@@ -175,7 +175,7 @@ export function Contact() {
               value={form.message}
               onChange={update('message')}
               className={`${fieldClass} resize-y leading-relaxed`}
-              placeholder="What would you like to build?"
+              placeholder="Tell me about your research or project"
             />
           </div>
 

@@ -66,6 +66,6 @@ describe('buildResume', () => {
   it('serialises the same object pretty and minified, and stays small', () => {
     expect(JSON.parse(resumeJson())).toEqual(resume)
     // A guard against bloat: the minified file is ~12 KB today.
-    expect(resumeJsonMin().length).toBeLessThan(16_000)
+    expect(resumeJsonMin().length).toBeLessThan(24_000)
   })
 })

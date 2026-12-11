@@ -108,7 +108,7 @@ describe('execute', () => {
   it('prints the achievements timeline by year, optionally one category', async () => {
     const out = text(await execute('timeline', makeCtx()))
     expect(out).toContain('2026\n  now  Software Engineer · The Ninja Studio · Oct 2024 — Present')
-    expect(out).toContain('  Aug  Kubernetes Certified Application Developer (CKAD) · Udemy\n')
+    expect(out).toContain('  Aug  CKAD Exam Preparation Course (Kubernetes Certified Application Developer) · Udemy\n')
     expect(out).toContain('  Jun  Senior Backend Developer · Getafix Technologies · Apr 2022 — Jun 2024')
     expect(out).toContain('full timeline: /timeline')
 

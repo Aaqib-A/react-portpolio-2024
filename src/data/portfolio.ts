@@ -102,10 +102,10 @@ export const personal = {
   email: 'aaqib.ansari022@gmail.com',
   githubUser: 'Aaqib-A',
   resumeUrl: 'https://drive.google.com/file/d/1WK_HHL-oEFYW5sEQEzTmL_cHcaRg0VEU/view?usp=sharing',
-  status: 'Open to Software Engineering roles & freelance work',
+  status: 'Open to research opportunities, collaborations & freelance work',
   /** Part of the bio that the hero sets in bold. */
-  bioHighlight: '6+ years',
-  bio: 'Senior Software Engineer with 6+ years of experience designing and scaling production backend systems in Python and Django. I build high-performance REST and GraphQL APIs and distributed services, run them on AWS and Kubernetes, and increasingly integrate LLM capabilities (RAG, natural-language-to-SQL, chatbots) into real-world products. I focus on clean architecture, reliability, and shipping software that holds up under real traffic.',
+  bioHighlight: 'reliable AI and data systems',
+  bio: "Software Engineer with 6+ years across industry and research. I'm interested in reliable AI and data systems: models that turn natural language into working code, and software that scientists can trust with their data. I've explored these ideas through my paper NLI-GSC (IJACSA, 2022), natural-language-to-SQL tools in industry, and analysis software built with scientists at the Indian Institute of Geomagnetism. I care about research that others can rerun and extend.",
   currentWork: {
     text: 'Currently a Software Engineer at',
     company: 'The Ninja Studio',
@@ -495,7 +495,7 @@ export const education: Education[] = [
 
 export const certifications: Certification[] = [
   {
-    name: 'Kubernetes Certified Application Developer (CKAD)',
+    name: 'CKAD Exam Preparation Course (Kubernetes Certified Application Developer)',
     issuer: 'Udemy',
     date: 'Aug 2026',
     credentialId: 'UC-af9b43f7-cc27-42e8-8c21-861be12ef832',
@@ -575,5 +575,5 @@ export const certifications: Certification[] = [
 
 export const contact = {
   message:
-    "I'm open to Software Engineering roles, freelance projects and interesting collaborations. Drop a message below or email me directly.",
+    "I'm open to research opportunities, collaborations and freelance work, especially in reliable AI and data systems. Send a message below or email me directly.",
 }
