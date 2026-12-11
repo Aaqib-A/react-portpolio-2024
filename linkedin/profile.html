@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>LinkedIn profile image (400 × 400, rendered at 2x)</title>
+    <script>
+      if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.classList.add('dark')
+    </script>
+    <link rel="stylesheet" href="theme.css" />
+    <style>
+      /* The site's favicon monogram. LinkedIn crops to a circle, so everything stays inside it. */
+      .tile {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 400px;
+        height: 400px;
+        overflow: hidden;
+        isolation: isolate;
+        background: var(--brand);
+      }
+      .tile > .glow {
+        --glow: rgb(185 165 240 / 0.4);
+        --glow-shape: circle 420px;
+        --glow-at: 90% 8%;
+      }
+      .tile > .circuit {
+        z-index: -1;
+        background-color: #fff;
+        opacity: 0.1;
+      }
+      .mono {
+        font-size: 172px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 0.03em;
+        /* Letter-spacing also pads the right edge; pull it back so AA stays centred */
+        margin-right: -0.03em;
+        color: #fff;
+      }
+      /* The resume's red tick */
+      .tick {
+        display: block;
+        width: 56px;
+        height: 7px;
+        margin: 4px auto 0;
+        border-radius: 2px;
+        background: var(--highlight);
+      }
+
+      html.dark .tile {
+        background: var(--canvas);
+      }
+      html.dark .tile > .glow {
+        --glow: rgb(79 49 148 / 0.6);
+      }
+      html.dark .tile > .circuit {
+        background-color: var(--accent);
+        opacity: 0.12;
+      }
+      html.dark .mono {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tile">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="circuit circuit-top" aria-hidden="true" style="top: 0; right: -6%; width: 330px"></div>
+      <div class="circuit circuit-bottom" aria-hidden="true" style="bottom: 0; left: -4%; width: 300px"></div>
+      <div style="transform: translateY(-11px)"><div class="mono">AA</div><span class="tick"></span></div>
+    </div>
+  </body>
+</html>
