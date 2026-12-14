@@ -59,10 +59,10 @@ export function RingList({ items, small = false }: { items: string[]; small?: bo
   )
 }
 
-/** Small tinted chips for a tech stack. */
-export function TechList({ items }: { items: string[] }) {
+/** Small tinted chips, for a tech stack unless the label says otherwise. */
+export function TechList({ items, label = 'Tech stack' }: { items: string[]; label?: string }) {
   return (
-    <ul className="flex flex-wrap gap-1.5" aria-label="Tech stack">
+    <ul className="flex flex-wrap gap-1.5" aria-label={label}>
       {items.map((t) => (
         <li key={t} className="rounded bg-brand-soft px-2 py-0.5 text-xs text-accent">
           {t}
