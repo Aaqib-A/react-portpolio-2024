@@ -73,6 +73,7 @@ export function buildResume() {
       ...degreeParts(e.degree),
       ...dates(e.period),
       score: e.grade,
+      courses: e.coursework,
     })),
     skills: Object.entries(skills).map(([name, keywords]) => ({ name, keywords })),
     projects: [

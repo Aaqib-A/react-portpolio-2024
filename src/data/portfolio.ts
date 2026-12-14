@@ -46,6 +46,12 @@ export interface Education {
   location: string
   period: string
   grade: string
+  /** Class or distinction awarded, shown after the grade. */
+  honours?: string
+  thesis?: string
+  supervisor?: string
+  /** Coursework, in the order it should read. */
+  coursework: string[]
 }
 
 export interface Publication {
@@ -163,12 +169,12 @@ export const skills: Record<string, string[]> = {
     'Cron Jobs',
   ],
   Frontend: ['React', 'Streamlit', 'Tkinter'],
-  Databases: ['PostgreSQL', 'MySQL', 'MongoDB', 'Cassandra', 'Redis', 'Elasticsearch', 'pgvector'],
-  'Messaging & Realtime': ['Kafka', 'RabbitMQ', 'WebSockets', 'Socket.io', 'MQTT', 'UDP', 'Serialport (RS422)'],
+  Databases: ['PostgreSQL', 'MySQL', 'MongoDB', 'Cassandra DB', 'Time series database (TSDB)', 'Redis', 'Elasticsearch', ],
+  'Messaging & Realtime': ['Kafka', 'WebSockets', 'Socket.io', 'MQTT', 'UDP', 'Serialport (RS422)'],
   'AI / ML': [
     'LLMs', 'Generative AI', 'RAG (Retrieval-Augmented Generation)', 'LangChain', 'OpenAI API',
     'Hugging Face Transformers', 'NLP', 'spaCy', 'Whisper', 'Computer Vision', 'Text-to-SQL', 'Pandas', 'NumPy',
-    'Matplotlib', 'PyTorch', 'scikit-learn', 'MCP (Model Context Protocol)', 'Vector Databases', 'Ollama',
+    'Matplotlib', 'scikit-learn', 'MCP (Model Context Protocol)', 'Ollama',
   ],
   'DevOps & Cloud': [
     'Docker', 'Kubernetes', 'AWS (EC2, S3, Lambda, RDS, EKS)', 'CI/CD', 'GitHub Actions', 'Nginx',
@@ -178,7 +184,7 @@ export const skills: Record<string, string[]> = {
   'Security & Compliance': [
     'OAuth2', 'JWT', 'Auth0', 'Clerk', 'SOC 2 Type 2', 'Penetration Test Remediation', 'Vulnerability Management',
   ],
-  Tools: ['VS Code', 'Postman', 'Figma', 'Jira'],
+  Tools: ['VS Code', 'Postman', 'Jira'],
 }
 
 export const skillsFootnote = '& whatever the software demands next.'
@@ -203,7 +209,9 @@ export const experience: Experience[] = [
     ],
     tech: [
       'Python', 'Haskell', 'TypeScript', 'React', 'PostgreSQL', 'Redis', 'SQL', 'Kubernetes', 'Nix',
-      'Nix Flakes', 'AWS', 'Auth0', 'Clerk', 'LLMs', 'RAG', 'NL-to-SQL', 'Cron Jobs', 'Linux',
+      'Nix Flakes', 'AWS (RDS, EC2, EKS, S3, CloudFront)', 'Auth0', 'Clerk', 'LLMs', 'RAG', 'NL-to-SQL', 'Cron Jobs', 'Linux', 
+      'FastAPI', 'Cassandra DB', 'MySQL', 'Hugging Face Transformers', 'LangChain', 'OpenAI API', 
+      'MCP (Model Context Protocol)', 'Git', 'JWT', 'Ollama', 'GitHub Actions',
     ],
   },
   {
@@ -217,7 +225,10 @@ export const experience: Experience[] = [
       'Designed REST APIs and integrated third-party services.',
       'Wrote and ran scripts that safely modify production databases.',
     ],
-    tech: ['Python', 'Django', 'Jinja', 'HTML', 'CSS', 'JavaScript', 'PostgreSQL', 'REST', 'Docker', 'Git'],
+    tech: [
+      'Python', 'Django', 'Jinja', 'HTML', 'CSS', 'JavaScript', 'PostgreSQL', 'REST', 'Docker', 'Git',
+      'pytest', 'TDD', 'Unit Testing', 'JWT', 'Lambda'
+    ],
   },
   {
     role: 'Senior Backend Developer',
@@ -235,7 +246,9 @@ export const experience: Experience[] = [
     ],
     tech: [
       'Python', 'Django', 'Node.js', 'Express', 'TypeScript', 'PostgreSQL', 'MongoDB', 'Redis',
-      'Elasticsearch', 'REST', 'WebSockets', 'Socket.io', 'Docker', 'AWS', 'Linux', 'Cron Jobs',
+      'Elasticsearch', 'REST', 'WebSockets', 'Socket.io', 'Docker', 'AWS', 'Linux', 'Cron Jobs', 
+      'Celery', 'Strapi', 'Selenium', 'pytest', 'TDD', 'Unit Testing', 'Agile/Scrum', 'Jira', 'Git' , 
+      'JWT', 'AWS EC2',
     ],
   },
   {
@@ -253,7 +266,7 @@ points: [
     'Added semi-automatic scaling: the software estimates the E- and F2-layer critical frequencies (fxE, fxF2) and the scientist can correct them by clicking on the plot before saving.',
     'Worked with institute scientists in regular reviews, turning their feedback into features, and drafted an abstract describing the method.',
     ],
-    tech: ['Python', 'Pandas', 'Matplotlib', 'Tkinter', 'NumPy', 'scikit-learn', 'C'],
+    tech: ['Python', 'Pandas', 'Matplotlib', 'Tkinter', 'NumPy', 'scikit-learn', 'C', 'Git'],
   },
   {
     role: 'Associate Analyst',
@@ -284,8 +297,9 @@ export const projects: Project[] = [
       'Learned Haskell and its web framework from scratch for the project.',
     ],
     tech: [
-      'Haskell', 'Go', 'React', 'TypeScript', 'Hasura', 'GraphQL', 'PostgreSQL', 'Cassandra', 'Kafka', 'MQTT',
+      'Haskell', 'Go', 'React', 'TypeScript', 'Hasura', 'GraphQL', 'PostgreSQL', 'Cassandra DB', 'Kafka', 'MQTT',
       'Kubernetes (AWS EKS)', 'Prometheus', 'Grafana', 'Cloudflare', 'CloudFront', 'Computer Vision',
+      'Nix', 'Nix Flakes', 'CI/CD', 'Time series database (TSDB)',
     ],
   },
   {
@@ -297,7 +311,7 @@ export const projects: Project[] = [
     'Integrated multiple sensor subsystems into a single operator interface over serial and network links.',
     'Built a track simulator for system testing and operator training.',
   ],
-  tech: ['Node.js', 'Express.js', 'Socket.io', 'Redis'],
+  tech: ['Node.js', 'Express.js', 'Socket.io', 'Redis', 'WebSockets', 'Kafka', 'UDP', 'Serialport (RS422)'],
 },
   {
     name: 'Poonji',
@@ -362,7 +376,7 @@ export const projects: Project[] = [
       'Generated Excel exports for a range of business reports.',
       'Powered the dashboards with complex, efficient Django ORM queries.',
     ],
-    tech: ['Python', 'Django',  'Django REST Framework', 'REST APIs', 'Django ORM', 'Nginx', 'Docker', 'Excel'],
+    tech: ['Python', 'Django',  'Django REST Framework', 'REST APIs', 'Django ORM', 'Nginx', 'Celery', 'Docker', 'Excel'],
   },
   
 ]
@@ -377,7 +391,7 @@ export const personalProjects: PersonalProject[] = [
       'Validates layouts: furniture limits, overlaps, zone rules, and door-to-display reachability via path-finding.',
       'Canvas renderer with isometric and top-down views, PNG export and compressed shareable layouts.',
     ],
-    tech: ['TypeScript', 'React', 'Zustand', 'Canvas', 'Vitest', 'Docker', 'nginx'],
+    tech: ['TypeScript', 'React', 'Zustand', 'Canvas', 'Vitest', 'Docker', 'nginx', 'Netlify'],
     url: 'https://github.com/Aaqib-A/shop-titans-planner',
   },
   {
@@ -475,22 +489,64 @@ export const education: Education[] = [
     location: 'Wadala, Mumbai',
     period: 'Jul 2019 — Jan 2022',
     grade: 'CGPI: 9.18',
+    thesis: 'NLI-GSC: A Natural Language Interface for Generating Source Code',
+    supervisor: 'Dr. Deepali R. Vora',
+    coursework: [
+      'High Performance Computing',
+      'Data Science',
+      'Cloud Computing',
+      'Advanced Web Technology',
+      'Security & Risk Management',
+      'IT Infrastructure Design',
+      'Advances in Software Engineering',
+      'E-Business & Social Network Analysis',
+    ],
   },
   {
     degree: 'Bachelor of Engineering in Information Technology',
     institution: 'University of Mumbai',
     college: "Padmabhushan Vasantdada Patil Pratishthan's College of Engineering",
     location: 'Sion, Mumbai',
-    period: 'Jul 2015 — Jul 2018',
-    grade: 'CGPA: 7.4',
+    period: 'Aug 2015 — Jul 2018',
+    grade: 'CGPI: 7.40',
+    coursework: [
+      'Data Structures & Algorithm Analysis',
+      'Database Management Systems',
+      'Advanced Database Management Systems',
+      'Object Oriented Programming',
+      'Operating Systems',
+      'Computer Networks',
+      'Distributed Systems',
+      'Intelligent Systems',
+      'Big Data Analytics',
+      'Data Mining & Business Intelligence',
+      'Software Engineering',
+      'Software Testing & Quality Assurance',
+      'System & Web Security',
+    ],
   },
   {
     degree: 'Diploma in Information Technology',
     institution: 'Autonomous institute affiliated with the Maharashtra State Board of Technical Education (MSBTE)',
     college: 'Shri Bhagubhai Mafatlal Polytechnic',
     location: 'Vile Parle, Mumbai',
-    period: 'Jul 2012 — Jul 2015',
-    grade: 'GPA: 7.35',
+    period: 'Jul 2012 — Jun 2015',
+    grade: 'GPA: 7.35 (72.6%)',
+    honours: 'First Class with Distinction',
+    coursework: [
+      'Programming in C, C++ and Java',
+      'Data Structures',
+      'Database Management Systems',
+      'Operating Systems',
+      'Data Communication & Networking',
+      'TCP/IP Internet',
+      'Web Programming',
+      'Web Technology',
+      'Software Engineering',
+      'Object Oriented Modelling and Design',
+      'Internet Security',
+      'Open Source Technology',
+    ],
   },
 ]
 
