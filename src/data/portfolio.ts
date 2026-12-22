@@ -33,6 +33,8 @@ export interface Experience {
   companyUrl?: string
   location?: string
   period: string
+  /** Research supervisor, for research roles. */
+  supervisor?: string
   points: string[]
   tech: string[]
 }
@@ -259,6 +261,7 @@ export const experience: Experience[] = [
         'An autonomous research institute of the Department of Science & Technology, Government of India, studying geomagnetism and upper-atmosphere physics, including the ionosphere.',
     location: 'Navi Mumbai, Maharashtra, India',
     period: 'Feb 2021 — Mar 2022',
+    supervisor: 'Dr. S Sripathi',
 points: [
     'Wrote a Python decoder for the binary data files of the institute\'s CADI ionosonde (Canadian Advanced Digital Ionosonde), porting the instrument\'s C reader so raw soundings could be analysed as tables.',
     'Built a Tkinter desktop application that lets scientists load soundings by date, station and time window and view them as ionograms, height–time and frequency–time plots, waterfall plots and iso-electron density contours.',
