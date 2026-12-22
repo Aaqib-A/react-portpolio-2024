@@ -58,6 +58,10 @@ export interface Education {
 
 export interface Publication {
   title: string
+  /** Author list in byline order, as printed in the paper. */
+  authors: string[]
+  /** One or two sentences on what the paper does. Used by llms.txt. */
+  description: string
   venue: string
   publisher?: string
   date: string
@@ -463,6 +467,9 @@ export const personalProjects: PersonalProject[] = [
 export const publications: Publication[] = [
   {
     title: 'NLI-GSC: A Natural Language Interface for Generating SourceCode',
+    authors: ['Aaqib Ahmed R.H. Ansari', 'Deepali R. Vora'],
+    description:
+      'Proposes a programming-language-independent system that turns natural-language instructions into pseudocode using custom named entity recognition, stores it as XML, then converts that pseudocode into source code in languages such as Python and C. Also introduces a method for building a training dataset from scratch by filling predefined sentence structures with keywords.',
     venue: 'International Journal of Advanced Computer Science and Applications (IJACSA), Vol. 13, No. 1',
     publisher: 'The Science and Information (SAI) Organization',
     date: 'Feb 2022',
@@ -472,12 +479,18 @@ export const publications: Publication[] = [
   },
   {
     title: 'A Review on Generative Adversarial Nets and Its Types',
+    authors: ['Aaqib Ahmed R.H. Ansari', 'Siddhant Wade', 'Deepali R. Vora'],
+    description:
+      'Reviews four GAN variants (the original GAN, Conditional Coordinate GAN (COCO-GAN), StyleGAN2 and Logic-Guided GAN) from the perspectives of theory, algorithms and the mathematics behind them.',
     venue: 'Vidyabharati International Interdisciplinary Research Journal (VIIRJ)',
     date: 'Oct 2021',
     url: 'https://www.viirj.org/specialissues/SP11/Part%2027.pdf#page=170',
   },
   {
     title: 'A Space Shooter Game',
+    authors: ['Aaqib Ansari', 'Madhavi Jadhav', 'Megha Sudke', 'Vipul Gawad', 'Vijaya Sagvekar', 'Vinod Sapkal'],
+    description:
+      'Describes a top-down space shooter built in Unity3D, with mission stages and an open-world mode, and enemy ships, asteroids and bosses driven by basic AI that change course while firing at the player.',
     venue: 'International Journal of Engineering Research in Computer Science and Engineering (IJERCSE)',
     date: 'Mar 2018',
     url: 'https://ijercse.com/specissue/march-2018/30.pdf',
