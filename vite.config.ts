@@ -6,6 +6,7 @@ import { resolve } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import {
   certifications,
+  contact,
   education,
   experience,
   fullName,
@@ -23,12 +24,18 @@ import { RESUME_PATH, resumeJsonMin } from './src/lib/resume.ts'
 const siteUrl = (process.env.URL ?? process.env.SITE_URL ?? 'http://localhost:4173').replace(/\/$/, '')
 
 function llmsTxt(): string {
+  const tech = (items: string[]) => (items.length ? [`- Tech stack: ${items.join(', ')}`] : [])
   const lines = [
     `# ${fullName}`,
     '',
-    `> ${personal.title} based in ${personal.location}. ${personal.bio}`,
+    `> ${personal.title} based in ${personal.location}. ${personal.bio} ` +
+      `${personal.currentWork.text} ${personal.currentWork.company}.`,
+    '',
+    `Status: ${personal.status}.`,
     '',
     '## Links',
+    `- Website: ${personal.website}`,
+    `- Achievements timeline: ${siteUrl}/timeline`,
     ...socials.map((s) => `- ${s.label}: ${s.url}`),
     `- Resume (PDF): ${personal.resumeUrl}`,
     `- Resume (JSON Resume): ${siteUrl}${RESUME_PATH}`,
@@ -38,37 +45,66 @@ function llmsTxt(): string {
     '',
     '## Experience',
     ...experience.flatMap((e) => [
-      `### ${e.role}, ${e.company} (${e.period})`,
-      ...(e.about ? [e.about] : []),
+      `### ${e.role}, ${e.company}${e.tag ? ` [${e.tag}]` : ''}`,
+      `${e.period}${e.location ? ` · ${e.location}` : ''}`,
+      ...(e.about ? ['', e.about] : []),
+      '',
       ...e.points.map((p) => `- ${p}`),
+      ...(e.supervisor ? [`- Supervisor: ${e.supervisor}`] : []),
+      ...tech(e.tech),
       '',
     ]),
     ...(isShown('projects')
       ? [
           '## Projects',
-          ...projects.map(
-            (p) => `- ${p.url ? `[${p.name}](${p.url})` : p.name} (${p.period}): ${p.tagline}. ${p.points.join(' ')}`,
-          ),
-          '',
+          ...projects.flatMap((p) => [
+            `### ${p.name} (${p.period})`,
+            `${p.tagline}.${p.url ? ` ${p.url}` : ''}`,
+            '',
+            ...p.points.map((point) => `- ${point}`),
+            ...tech(p.tech),
+            '',
+          ]),
         ]
       : []),
     '## Personal projects',
-    ...personalProjects.map((p) => `- [${p.name}](${p.url}): ${p.tagline}. ${p.points.join(' ')}`),
-    '',
+    ...personalProjects.flatMap((p) => [
+      `### ${p.name}`,
+      `${p.tagline}. ${p.url}`,
+      '',
+      ...p.points.map((point) => `- ${point}`),
+      ...tech(p.tech),
+      '',
+    ]),
     '## Research papers',
-    ...publications.map((p) => `- [${p.title}](${p.url}), ${p.venue} (${p.date})${p.doi ? `, DOI ${p.doi}` : ''}`),
-    '',
+    ...publications.flatMap((p) => [
+      `### ${p.title} (${p.date})`,
+      `- Authors: ${p.authors.join(', ')}`,
+      `- Published in: ${p.venue}${p.publisher ? `, ${p.publisher}` : ''}`,
+      `- Summary: ${p.description}`,
+      `- Paper: ${p.url}`,
+      ...(p.doi ? [`- DOI: https://doi.org/${p.doi}`] : []),
+      ...(p.codeUrl ? [`- Source code: ${p.codeUrl}`] : []),
+      '',
+    ]),
     '## Education',
-    ...education.map(
-      (e) => `- ${e.degree}, ${e.institution}${e.college ? ` (${e.college})` : ''}, ${e.period}, ${e.grade}`,
-    ),
-    '',
+    ...education.flatMap((e) => [
+      `### ${e.degree}`,
+      `${e.institution}${e.college ? ` (${e.college})` : ''}, ${e.location} · ${e.period}`,
+      '',
+      `- ${e.grade}${e.honours ? `, ${e.honours}` : ''}`,
+      ...(e.thesis ? [`- Thesis: ${e.thesis}`] : []),
+      ...(e.supervisor ? [`- Supervisor: ${e.supervisor}`] : []),
+      ...(e.coursework.length ? [`- Coursework: ${e.coursework.join(', ')}`] : []),
+      '',
+    ]),
     '## Certifications',
-    ...certifications.map(
-      (c) => `- [${c.name}](${c.url}), ${c.issuer} (${c.date})${c.credentialId ? `, credential ID ${c.credentialId}` : ''}`,
-    ),
+    ...certifications.map((c) => `- [${c.name}](${c.url}), ${c.issuer} (${c.date})`),
     '',
     '## Contact',
+    // The page's message points at the form below it, which llms.txt does not have: keep the first sentence.
+    `${contact.message.split('. ')[0]}.`,
+    '',
     `- Email: ${personal.email}`,
   ]
   return lines.join('\n') + '\n'
@@ -112,9 +148,32 @@ const STATIC_SUMMARY_CSS = [
   '.static-summary a{color:#492c89;text-decoration:underline;text-underline-offset:3px}',
 ].join('')
 
+/** The generated files at the site root, by path: emitted by `vite build`, served by `vite dev`. */
+function generatedFiles(): Record<string, { type: string; source: string }> {
+  const today = new Date().toISOString().slice(0, 10)
+  return {
+    'llms.txt': { type: 'text/plain; charset=utf-8', source: llmsTxt() },
+    [RESUME_PATH.slice(1)]: { type: 'application/json; charset=utf-8', source: resumeJsonMin() },
+    'sitemap.xml': {
+      type: 'application/xml; charset=utf-8',
+      source: `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${siteUrl}/</loc><lastmod>${today}</lastmod></url>
+  <url><loc>${siteUrl}/timeline</loc><lastmod>${today}</lastmod></url>
+</urlset>
+`,
+    },
+    'robots.txt': {
+      type: 'text/plain; charset=utf-8',
+      source: `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
+    },
+  }
+}
+
 /**
  * Injects the site URL and the static summary (with its styles) into every HTML page, and emits
- * llms.txt, resume.json, sitemap.xml and robots.txt.
+ * llms.txt, resume.json, sitemap.xml and robots.txt. `generateBundle` runs only in `vite build`,
+ * so `configureServer` serves the same files under `vite dev`.
  */
 function siteMeta(): Plugin {
   return {
@@ -123,25 +182,20 @@ function siteMeta(): Plugin {
       html: html.replace('<!--static-summary-->', staticSummary()).replaceAll('__SITE_URL__', siteUrl),
       tags: [{ tag: 'style', children: STATIC_SUMMARY_CSS, injectTo: 'head' }],
     }),
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const path = req.url?.split('?')[0].slice(1) ?? ''
+        // Built per request, so edits to src/data/portfolio.ts show up on reload.
+        const file = generatedFiles()[path]
+        if (!file) return next()
+        res.setHeader('Content-Type', file.type)
+        res.end(file.source)
+      })
+    },
     generateBundle() {
-      const today = new Date().toISOString().slice(0, 10)
-      this.emitFile({ type: 'asset', fileName: 'llms.txt', source: llmsTxt() })
-      this.emitFile({ type: 'asset', fileName: RESUME_PATH.slice(1), source: resumeJsonMin() })
-      this.emitFile({
-        type: 'asset',
-        fileName: 'sitemap.xml',
-        source: `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${siteUrl}/</loc><lastmod>${today}</lastmod></url>
-  <url><loc>${siteUrl}/timeline</loc><lastmod>${today}</lastmod></url>
-</urlset>
-`,
-      })
-      this.emitFile({
-        type: 'asset',
-        fileName: 'robots.txt',
-        source: `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
-      })
+      for (const [fileName, { source }] of Object.entries(generatedFiles())) {
+        this.emitFile({ type: 'asset', fileName, source })
+      }
     },
   }
 }
