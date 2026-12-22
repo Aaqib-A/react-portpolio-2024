@@ -17,17 +17,19 @@ export function Experience() {
             <p className="text-xl leading-snug text-ink">{exp.company}</p>
             {exp.about && <p className="mt-1 text-sm italic leading-relaxed text-muted">{exp.about}</p>}
             <MetaRow left={exp.period} right={exp.location} />
-            {exp.supervisor && (
-              <p className="mt-2 text-sm text-muted">
-                <span className="font-semibold text-ink">Supervisor:</span> {exp.supervisor}
-              </p>
-            )}
 
             <p className="mt-4 mb-2 text-sm italic text-highlight">Achievements/Tasks</p>
             <RingList items={exp.points} />
+            {exp.supervisor && (
+              <>
+                <p className="mt-4 mb-2 text-sm italic text-highlight">Supervisor</p>
+                <RingList items={[exp.supervisor]} />
+              </>
+            )}
             <div className="mt-5">
               <TechList items={exp.tech} />
             </div>
+            
           </article>
         ))}
       </Timeline>

@@ -1,16 +1,5 @@
-import type { ReactNode } from 'react'
 import { education, sectionTitles } from '../data/portfolio'
-import { MetaRow, Section, TechList, Tick, Timeline } from './Section'
-
-/** One labelled row of an entry's details. The label sits in its own column from `sm` up. */
-function Detail({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="sm:grid sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-x-4">
-      <dt className="text-sm italic text-highlight">{label}</dt>
-      <dd className="mt-1 text-[0.9375rem] leading-relaxed text-soft sm:mt-0">{children}</dd>
-    </div>
-  )
-}
+import { Detail, MetaRow, Section, TechList, Tick, Timeline } from './Section'
 
 export function Education() {
   return (
